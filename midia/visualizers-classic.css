@@ -1,0 +1,15 @@
+.project-image { position:relative; isolation:isolate; overflow:hidden; }
+.project-image .film-visualizer {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  pointer-events:none; opacity:0; transition:opacity .45s ease; z-index:1;
+}
+.project-image.visualizer-ready .film-visualizer { opacity:1; }
+.project-image .play { z-index:3; }
+.project-image .visualizer-mark {
+  position:absolute; top:12px; left:13px; z-index:2; color:#fff;
+  font:700 9px/1 Arial,sans-serif; letter-spacing:.15em;
+  text-shadow:0 1px 5px #000; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .project-image .film-visualizer { transition:none; }
+}

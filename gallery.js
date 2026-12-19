@@ -29,7 +29,7 @@ archive.groups.slice(0,3).forEach((group,index)=>{
  const cover=photos[index===1?1:0]||photos[0];
  const button=document.createElement('button');button.type='button';button.className='collection-cover';
  button.setAttribute('aria-label','Explorar coleção — '+collectionTitles[index]);
- const image=document.createElement('img');image.src=cover.file;image.alt='';image.loading='lazy';
+ const image=document.createElement('img');image.src=["midia/capa-retratos.jpg","midia/capa-lugares.jpg","midia/capa-moda.jpg"][index];image.alt='';image.loading='lazy';
  const text=document.createElement('div');text.className='collection-cover-copy';
  const number=document.createElement('span');number.className='collection-number';number.textContent='0'+(index+1);
  const title=document.createElement('h3');title.textContent=collectionTitles[index];

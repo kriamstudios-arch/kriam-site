@@ -1,0 +1,2 @@
+.mode-return { font-size:12px; text-decoration:underline; text-underline-offset:4px; white-space:nowrap; }
+@media(max-width:850px) { .mode-return { display:inline-block; } }

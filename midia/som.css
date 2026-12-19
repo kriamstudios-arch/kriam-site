@@ -1,0 +1,9 @@
+.kriam-sound-toggle {
+  position:fixed; right:18px; bottom:60px; z-index:40;
+  color:#eee; background:#242424; border:0; border-radius:3px;
+  padding:10px 14px; font:500 12px/1.2 Arial,sans-serif;
+  box-shadow:0 4px 18px #0006; cursor:pointer;
+}
+.kriam-sound-toggle[aria-pressed="false"] { color:#aaa; }
+.kriam-sound-toggle:focus-visible { outline:2px solid white; outline-offset:3px; }
+@media(max-width:650px) { .kriam-sound-toggle { right:10px; bottom:52px; } }

@@ -151,7 +151,8 @@
     });
     const title=document.querySelector('title');applyValue(title,'title',title.textContent,v=>title.textContent=v);
     document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(el=>applyValue(el,'content',el.content,v=>el.content=v));
-    document.documentElement.lang=language==='en'?'en':'pt-PT';
+    const nextLang=language==='en'?'en':'pt-PT';
+    if(document.documentElement.lang!==nextLang)document.documentElement.lang=nextLang;
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));
     observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['alt','aria-label','placeholder','title']});
   }

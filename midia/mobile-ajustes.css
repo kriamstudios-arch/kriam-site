@@ -1,0 +1,22 @@
+@media (max-width: 650px) {
+  header {
+    box-sizing:border-box; width:100%; height:72px!important;
+    padding:0 16px!important; gap:7px!important; align-items:center!important;
+  }
+  header .logo { flex:0 1 auto; padding:0!important; min-width:0; }
+  header .logo img { width:clamp(86px,26vw,112px)!important; height:auto!important; }
+  header .menu { margin-left:auto!important; padding:8px 4px!important; min-height:44px; gap:4px!important; }
+  header .language-switch { gap:1px!important; }
+  header .language-switch button { min-width:27px!important; min-height:44px!important; padding:4px!important; }
+  header .theme-switch { flex:none; min-width:40px; min-height:40px; padding:6px!important; justify-content:center; }
+  header .theme-switch span:nth-child(2) { display:none; }
+  header nav { top:72px!important; }
+  .kriam-sound-toggle { max-width:calc(100vw - 24px); }
+  .filters { flex-wrap:wrap!important; }
+  .project-grid,.project-grid.curated,.archive-video-grid { min-width:0; }
+  .project,.project button,.project-image { min-width:0; }
+}
+@media (max-width: 350px) {
+  header { gap:4px!important; padding:0 10px!important; }
+  header .logo img { width:80px!important; }
+}

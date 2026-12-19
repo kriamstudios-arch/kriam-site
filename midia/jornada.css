@@ -1,0 +1,101 @@
+.realm-journey {
+  position:relative;
+  height:175vh;
+  background:#dce0dc;
+  isolation:isolate;
+}
+.journey-sticky {
+  position:sticky;
+  top:0;
+  height:100vh;
+  min-height:420px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#dce0dc,#9ca79e 48%,#47564d);
+  color:#fff;
+}
+.journey-canvas,.journey-canvas canvas,.journey-grain {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+.journey-canvas { filter:grayscale(1) sepia(.06) contrast(1.09); }
+.journey-bridge {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transform:scale(1.15); pointer-events:none; opacity:1;
+}
+body.in-journey #raven-guide { opacity:0!important; visibility:hidden!important; }
+.journey-grain {
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.32' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.22;
+  mix-blend-mode:multiply;
+}
+.journey-sticky::after {
+  content:"";
+  position:absolute;
+  inset:40% 0 0;
+  background:linear-gradient(transparent,rgba(13,20,17,.62));
+  pointer-events:none;
+}
+.journey-caption,.journey-controls,.journey-meter { position:absolute; z-index:2; }
+.journey-caption { left:6%; bottom:13%; max-width:76%; }
+.journey-kicker,.journey-count {
+  font:700 11px/1.2 Arial,sans-serif;
+  letter-spacing:.18em;
+}
+.journey-caption h2 {
+  margin:12px 0 8px;
+  font-size:clamp(43px,8vw,130px);
+  font-weight:500;
+  letter-spacing:-.07em;
+  line-height:.94;
+  color:inherit;
+}
+.journey-caption p { margin:0; font-size:clamp(14px,1.4vw,20px); color:#fff!important; }
+.caption-change { animation:journey-caption-in .65s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes journey-caption-in {
+  from { opacity:0; transform:translateY(16px); filter:blur(5px); }
+  to { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+.journey-controls {
+  top:clamp(85px,12vh,130px);
+  left:6%; right:6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  pointer-events:none;
+}
+.journey-count { color:#303a33; background:#e9ece4c9; padding:9px 12px; }
+.journey-fly {
+  pointer-events:auto;
+  color:#252d27;
+  background:#f3f2eade;
+  border:1px solid #6c796d;
+  border-radius:99px;
+  padding:12px 17px;
+  cursor:pointer;
+  font:600 12px/1.2 Arial,sans-serif;
+  transition:transform .25s,background .25s;
+}
+.journey-fly:hover { transform:translateY(-3px); background:#fff; }
+.journey-fly span { display:inline-block; margin-left:6px; transition:transform .25s; }
+.journey-fly:hover span { transform:translate(3px,-3px); }
+.journey-meter { bottom:0; left:0; right:0; height:3px; background:#ffffff40; }
+.journey-meter i { display:block; height:100%; background:#f4f2e9; transform:scaleX(0); transform-origin:left; }
+.journey-fallback { height:75vh; }
+.journey-fallback .journey-sticky {
+  position:relative;
+  height:75vh;
+  background:#aeb8ac url('../assets/corvo-poster.jpg') center/cover no-repeat;
+}
+body.world-still .caption-change { animation:none; }
+@media(max-width:650px) {
+  .realm-journey { height:145vh; }
+  .journey-caption { bottom:10%; max-width:88%; }
+  .journey-controls { top:85px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .caption-change { animation:none; }
+}
