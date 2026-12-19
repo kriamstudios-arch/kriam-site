@@ -1,0 +1,12 @@
+.web-process { margin-top:24px; color:var(--ink,#eee); }
+.web-process summary { cursor:pointer; display:inline-block; padding:12px 16px; background:#333; color:#fff; font-size:14px; }
+.web-process summary::-webkit-details-marker { display:none; }
+.web-process summary:focus-visible,.web-process button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.web-process-body { margin-top:18px; }
+.web-process-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+.web-process-tabs button { background:transparent; color:var(--ink,#eee); border:0; padding:10px 12px; cursor:pointer; }
+.web-process-tabs button[aria-pressed="true"] { background:#444; color:#fff; }
+.web-process figure { margin:16px 0; }
+.web-process figure img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+.web-process figcaption { font-size:12px; margin-top:6px; color:var(--muted,#aaa); }
+.web-process p { max-width:55ch; }
