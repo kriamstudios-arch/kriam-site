@@ -21,5 +21,6 @@
     try{sessionStorage.setItem('kriam-language-session-v1',lang);}catch{}
   }
   buttons.forEach(b=>b.addEventListener('click',()=>language(b.dataset.language)));
-  try{language(sessionStorage.getItem('kriam-language-session-v1')||'en');}catch{language('en');}
+  language('en');
+  addEventListener('pageshow',event=>{if(event.persisted)language('en');});
 })();
