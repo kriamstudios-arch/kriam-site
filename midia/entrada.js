@@ -15,10 +15,11 @@
   function language(lang){
     if(lang!=='en')lang='pt';
     document.documentElement.lang=lang==='en'?'en':'pt-PT';
+    document.title=lang==='en'?'KRIAM — Vision comes before creation':'KRIAM — A visão vem antes da criação';
     document.querySelectorAll('[data-pt][data-en]').forEach(el=>{el.textContent=el.dataset[lang];});
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));
-    try{localStorage.setItem('kriam-language',lang);}catch{}
+    try{sessionStorage.setItem('kriam-language-session-v1',lang);}catch{}
   }
   buttons.forEach(b=>b.addEventListener('click',()=>language(b.dataset.language)));
-  try{language(localStorage.getItem('kriam-language')||'pt');}catch{language('pt');}
+  try{language(sessionStorage.getItem('kriam-language-session-v1')||'en');}catch{language('en');}
 })();
