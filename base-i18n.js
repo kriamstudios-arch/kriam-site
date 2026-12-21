@@ -117,7 +117,7 @@
 };
   const originals=new WeakMap();
   let language='en';
-  try { language=sessionStorage.getItem('kriam-language-session-v1')==='pt'?'pt':'en'; } catch {}
+  language=new URLSearchParams(location.search).get('lang')==='pt'?'pt':'en';
   function translate(value){
     if(language==='pt')return value;
     const text=value.trim(); let output=english[text];
@@ -151,12 +151,13 @@
     });
     const title=document.querySelector('title');applyValue(title,'title',title.textContent,v=>title.textContent=v);
     document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(el=>applyValue(el,'content',el.content,v=>el.content=v));
-    document.documentElement.lang=language==='en'?'en':'pt-PT';
+    const nextLang=language==='en'?'en':'pt-PT';
+    if(document.documentElement.lang!==nextLang)document.documentElement.lang=nextLang;
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));
     observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['alt','aria-label','placeholder','title']});
   }
   document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{
-    language=button.dataset.lang;try{sessionStorage.setItem('kriam-language-session-v1',language)}catch{}
+    language=button.dataset.lang;try{const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);}catch{}
     render();
   }));
   render();

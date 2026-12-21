@@ -18,7 +18,8 @@
     document.title=lang==='en'?'KRIAM — Vision comes before creation':'KRIAM — A visão vem antes da criação';
     document.querySelectorAll('[data-pt][data-en]').forEach(el=>{el.textContent=el.dataset[lang];});
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));
-    try{sessionStorage.setItem('kriam-language-session-v1',lang);}catch{}
+    links.forEach(link=>{const url=new URL(link.href,location.href);url.searchParams.set('lang',lang);link.href=url.href;});
+
   }
   buttons.forEach(b=>b.addEventListener('click',()=>language(b.dataset.language)));
   language('en');

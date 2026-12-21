@@ -117,7 +117,7 @@
 };
   const originals=new WeakMap();
   let language='en';
-  try { language=sessionStorage.getItem('kriam-language-session-v1')==='pt'?'pt':'en'; } catch {}
+  language=new URLSearchParams(location.search).get('lang')==='pt'?'pt':'en';
   function translate(value){
     if(language==='pt')return value;
     const text=value.trim(); let output=english[text];
@@ -157,7 +157,7 @@
     observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['alt','aria-label','placeholder','title']});
   }
   document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{
-    language=button.dataset.lang;try{sessionStorage.setItem('kriam-language-session-v1',language)}catch{}
+    language=button.dataset.lang;try{const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);}catch{}
     render();
   }));
   render();
