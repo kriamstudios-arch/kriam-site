@@ -39,7 +39,6 @@
   "ARQUIVO / FILME": "ARCHIVE / FILM",
   "Entre Lugares": "Between Places",
   "Esproarte — Onde nasce a música": "Esproarte — Where music begins",
-  "Rosa das Malhas — Fios de uma história": "Rosa das Malhas — Threads of a story",
   "5370 — Identidade em cada gesto": "5370 — Identity in every gesture",
   "Erasmus — Encontros": "Erasmus — Encounters",
   "Erasmus — À mesma mesa": "Erasmus — At the same table",

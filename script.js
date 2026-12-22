@@ -31,12 +31,6 @@ const projects = [
     "file": "assets/pats/pats-0.mp4"
   },
   {
-    "id": "film-4",
-    "title": "Rosa das Malhas — Fios de uma história",
-    "category": "marca",
-    "label": "PESSOAS / MARCA"
-  },
-  {
     "id": "film-0",
     "title": "5370 — Identidade em cada gesto",
     "category": "marca",
@@ -81,7 +75,7 @@ function filmCard(film,index){
   const label=document.createElement('p');label.textContent=film.label||'ARQUIVO / FILME';
   caption.append(label,title);button.append(frame,caption);button.addEventListener('click',()=>openFilm(film,button));article.append(button);return article;
 }
-const featuredIds=['film-2','xflamex-gucci','film-4'];
+const featuredIds=['film-2','xflamex-gucci'];
 function renderProjects(filter){
   const shown=filter==='selected'?featuredIds.map(id=>projects.find(p=>p.id===id)):projects.filter(p=>filter==='all'||p.category===filter);
   grid.classList.toggle('curated',filter==='selected');grid.replaceChildren();
