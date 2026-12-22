@@ -62,10 +62,11 @@
   function updateButton() {
     if(!button)return;
     const en=document.documentElement.lang.startsWith('en');
-    const label=enabled&&playbackBlocked?(en?'Enable sound':'Ativar som'):enabled?(en?'Mute sound':'Silenciar som'):(en?'Enable sound':'Ativar som');
+    const label=page==='simple'?(enabled?(en?'Mute sound':'Silenciar som'):(en?'Sound muted':'Som desativado')):enabled&&playbackBlocked?(en?'Enable sound':'Ativar som'):enabled?(en?'Mute sound':'Silenciar som'):(en?'Enable sound':'Ativar som');
     if(button.textContent!==label)button.textContent=label;
     const pressed=String(enabled);
     if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
+    if(page==='simple')button.disabled=!enabled;
   }
   let playbackBlocked=false;
   function startSoundtrack() {
@@ -119,5 +120,15 @@
     });
     new MutationObserver(updateButton).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     begin();
+  }
+  if(page==='simple') {
+    button=document.createElement('button');button.type='button';button.className='kriam-sound-toggle';
+    button.addEventListener('click',()=>setEnabled(false));
+    document.body.append(button);updateButton();startSoundtrack();
+    const startAfterGesture=()=>startSoundtrack();
+    document.addEventListener('pointerdown',startAfterGesture,{once:true,passive:true});
+    document.addEventListener('keydown',startAfterGesture,{once:true});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)soundtrack?.pause();else if(enabled)startSoundtrack();});
+    new MutationObserver(updateButton).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }
 })();

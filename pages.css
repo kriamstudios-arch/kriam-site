@@ -1,0 +1,47 @@
+body.page-inner header {
+  position: relative;
+  height: 88px;
+  background: #000;
+}
+
+body.page-inner nav {
+  top: 88px;
+}
+
+body.page-inner main > .section {
+  min-height: calc(100svh - 88px);
+}
+
+body.page-inner nav a[aria-current="page"] {
+  color: var(--dune);
+}
+
+.project.is-visualizer .project-image img {
+  filter: grayscale(1);
+}
+
+.project-image img {
+  filter: none;
+}
+
+.project-image.visualizer-ready .film-visualizer {
+  filter: grayscale(1);
+}
+
+dialog video {
+  filter: none;
+}
+
+@media (max-width: 650px) {
+  body.page-inner header {
+    height: 80px;
+  }
+
+  body.page-inner nav {
+    top: 80px;
+  }
+
+  body.page-inner main > .section {
+    min-height: calc(100svh - 80px);
+  }
+}
